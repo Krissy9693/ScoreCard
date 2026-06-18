@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Conversion Scoreboard</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="site-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="brand-lockup">
+          <img class="brand-logo" src="./assets/elevate-mountain-logo.svg" alt="Elevate Sales Kick Off mountain logo">
+          <div>
+            <p class="brand-name">Elevate</p>
+            <p class="brand-subtitle">Sales Community</p>
+          </div>
+        </div>
+        <p class="eyebrow">Monthly Scoreboard</p>
+        <h1 id="page-title">Elevate the wins from last month's leads.</h1>
+        <p class="hero-copy">
+          Capture lead volume, closed deals, and owner count in one clean submission so your Google Sheet can rank
+          conversion momentum across the team.
+        </p>
+      </div>
+    </section>
+
+    <section class="entry-section" aria-label="Scoreboard entry">
+      <div class="entry-panel">
+        <div class="panel-heading">
+          <p class="eyebrow">Submit Results</p>
+          <h2>Previous Month Performance</h2>
+        </div>
+
+        <form id="scoreboard-form" class="score-form">
+          <div class="field-grid">
+            <label class="field">
+              <span>Your name</span>
+              <input id="submitterName" name="submitterName" type="text" autocomplete="name" required>
+            </label>
+
+            <label class="field">
+              <span>Role In Company</span>
+              <input id="roleInCompany" name="roleInCompany" type="text" placeholder="Example: Owner / Manager" required>
+            </label>
+
+            <label class="field">
+              <span>Month reported</span>
+              <input id="reportMonth" name="reportMonth" type="month" required>
+            </label>
+
+            <label class="field">
+              <span>Company Name</span>
+              <input id="companyName" name="companyName" type="text" placeholder="Example: Elevate Realty" required>
+            </label>
+
+            <label class="field metric-field">
+              <span>Leads</span>
+              <input id="leadCount" name="leadCount" type="number" min="0" step="1" inputmode="numeric" required>
+            </label>
+
+            <label class="field metric-field">
+              <span>Closed deals</span>
+              <input id="dealCount" name="dealCount" type="number" min="0" step="1" inputmode="numeric" required>
+            </label>
+
+            <label class="field metric-field">
+              <span>Owners</span>
+              <input id="ownerCount" name="ownerCount" type="number" min="1" step="1" inputmode="numeric" required>
+            </label>
+          </div>
+
+          <div class="summary-row" aria-live="polite">
+            <div>
+              <span class="summary-label">Conversion Rate</span>
+              <strong id="conversionRate">0%</strong>
+            </div>
+            <div>
+              <span class="summary-label">Deals Per Owner</span>
+              <strong id="dealsPerOwner">0.0</strong>
+            </div>
+            <div>
+              <span class="summary-label">Leads Per Owner</span>
+              <strong id="leadsPerOwner">0.0</strong>
+            </div>
+          </div>
+
+          <input id="conversionRateValue" name="conversionRate" type="hidden" value="0">
+          <input id="dealsPerOwnerValue" name="dealsPerOwner" type="hidden" value="0">
+          <input id="leadsPerOwnerValue" name="leadsPerOwner" type="hidden" value="0">
+
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Add To Scoreboard</button>
+            <button class="secondary-button" id="downloadCsv" type="button">Download CSV Backup</button>
+          </div>
+
+          <p class="status-copy" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="preview-panel" aria-label="Live deal rankings">
+        <div class="scoreboard-heading">
+          <div>
+            <p class="eyebrow">Live Rankings</p>
+            <h2>Closed Deal Board</h2>
+          </div>
+          <button class="icon-button" id="refreshBoard" type="button" aria-label="Refresh scoreboard">&#8635;</button>
+        </div>
+
+        <div class="leaderboard-card current-entry">
+          <div class="rank-badge">+</div>
+          <div>
+            <h3 id="previewCompany">Company Name</h3>
+            <p id="previewMeta">0 leads | 0 closed | 1 owner</p>
+          </div>
+          <strong id="previewRate">0%</strong>
+        </div>
+
+        <ol class="rank-list" id="rankList" aria-live="polite"></ol>
+        <p class="empty-board" id="emptyBoard">Submitted names will rank here by closed deals.</p>
+        <p class="board-status" id="boardStatus" aria-live="polite"></p>
+      </aside>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
